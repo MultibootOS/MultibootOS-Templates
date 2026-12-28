@@ -16,6 +16,8 @@ key built into it.
   to a temporary file, signs, and deletes the file.
 - The builder holds only the public half. Anyone can read the public half and every signature line; neither lets anyone sign.
 - `tools/sign-template.cs` is the only signing code. It never ships with the builder.
+- `tools/check-templates.cs` checks what is in the files: valid JSON, and the builder's rules for ids, partitions, sizes and the
+  boot partition. The check workflow runs it. The builder's own `mbos template check` checks more, such as the ROM names.
 
 ## Joining or leaving the team
 
@@ -46,7 +48,8 @@ environment. Leaving means losing both. No key changes hands.
 
 ## Changing a template
 
-1. Open a pull request with the change. The check workflow runs without any secret.
+1. Run `dotnet run tools/check-templates.cs -- templates/*.json`, then open a pull request with the change. The check workflow
+   runs the same check without any secret.
 2. A team member reviews and merges it.
 3. The signing workflow waits for a required reviewer to approve the `template-signing` environment, signs every template, and
    publishes a release `templates-<date>-<run>` with `templates.zip`, the signed `<Name>.json` files.
